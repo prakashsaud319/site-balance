@@ -4,13 +4,13 @@ An offline architecture study tool for exploring a rectangular site's setbacks, 
 
 ## Run locally
 
-Serve this folder with a static server (ES modules require HTTP). For example, with Python installed:
+With Node.js 20+ installed, run the included local-only server:
 
 ```sh
-python -m http.server 8000
+node serve.js
 ```
 
-Open http://localhost:8000. All calculations stay in the browser. Comparison options exist only in the current tab and reset on reload.
+Open http://127.0.0.1:8017. All calculations stay in the browser. Comparison options exist only in the current tab and reset on reload. Stop the server with Ctrl+C.
 
 ## Worked example
 
