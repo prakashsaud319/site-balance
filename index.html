@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Site Balance — Architecture Study Tool</title>
+<style>
+:root{color-scheme:dark;font:16px system-ui;background:#091320;color:#ecf3ff}*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:32px 20px}h1{font-size:clamp(2rem,6vw,3.5rem);margin:0}p{color:#afc3dc;line-height:1.6}main{display:grid;grid-template-columns:1fr 1fr;gap:24px}section{background:#102237;border:1px solid #2b4662;border-radius:16px;padding:24px}form{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:grid;gap:6px;font-size:.9rem}input,button{font:inherit;padding:10px;border-radius:7px;border:1px solid #6682a0}input{width:100%;background:#091320;color:white}button{background:#8bd4ff;color:#061724;cursor:pointer;font-weight:600}button:focus-visible,input:focus-visible{outline:3px solid #ffd477;outline-offset:3px}.wide{grid-column:1/-1}dl{display:grid;grid-template-columns:1fr auto;gap:12px}dd{margin:0;font-weight:700}svg{width:100%;height:230px}.note{font-size:.85rem}#error,#warnings{color:#ffd477}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:12px;border-bottom:1px solid #416080}.scroll{overflow:auto}footer{margin:24px 0;font-size:.85rem;color:#afc3dc}@media(max-width:700px){main{grid-template-columns:1fr}section{padding:18px}body{padding:24px 14px}}
+</style></head><body>
+<header><p>ARCHITECTURE × PRACTICAL CODE</p><h1>Site Balance</h1><p>Explore how setbacks, footprint and floors change a rectangular site's balance. Save two options and compare them.</p></header>
+<main><section><h2>Design inputs</h2><form id="inputs">
+<label>Site width (m)<input name="width" type="number" min="0.01" step="any" value="20" required></label>
+<label>Site depth (m)<input name="depth" type="number" min="0.01" step="any" value="30" required></label>
+<label>Front setback (m)<input name="front" type="number" min="0" step="any" value="3" required></label>
+<label>Back setback (m)<input name="back" type="number" min="0" step="any" value="3" required></label>
+<label>Left setback (m)<input name="left" type="number" min="0" step="any" value="2" required></label>
+<label>Right setback (m)<input name="right" type="number" min="0" step="any" value="2" required></label>
+<label>Building footprint (m²)<input name="footprint" type="number" min="0" step="any" value="240" required></label>
+<label>Floors<input name="floors" type="number" min="1" step="1" value="2" required></label>
+<button class="wide">Calculate</button></form><p id="error" role="alert"></p>
+<button id="save" disabled>Save comparison option</button></section>
+<section aria-labelledby="results-title"><h2 id="results-title">Your site balance</h2><div id="results" aria-live="polite"></div><p id="warnings" role="status"></p>
+<svg viewBox="0 0 400 240" role="img" aria-label="Scaled rectangular site and setback envelope"><rect id="site" fill="#193d55" stroke="#8bd4ff"/><rect id="envelope" fill="#256d76" stroke="#75efc4" stroke-dasharray="4 3"/></svg><p class="note">Blue: site boundary · Green: setback envelope. Footprint shape is unspecified; fitting its area does not prove a shape fits.</p></section></main>
+<section style="margin-top:24px"><h2>Compare options</h2><p>Keep up to two snapshots in this browser tab. Saving a third replaces the oldest.</p><div class="scroll"><table><thead><tr><th>Option</th><th>Coverage</th><th>Open space</th><th>Floor area</th><th>FAR</th></tr></thead><tbody id="comparison"></tbody></table></div><button id="clear" style="margin-top:16px">Clear options</button></section>
+<footer>Concept study only. Setbacks are user inputs, not municipal rules. Equal floor plates are assumed; no deductions, parking or height limits are assessed. FAR = total floor area ÷ site area. Built with AI assistance.</footer>
+<script type="module" src="app.js"></script></body></html>
